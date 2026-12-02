@@ -13,7 +13,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ciocotab-cpu/simple-inventory-enhanched-card.git"
+    "url": "git+https://github.com/ciocotab-cpu/simple-inventory-enhanced-card.git"
   },
   "keywords": [
     "home-assistant",
@@ -24,9 +24,9 @@
   "author": "ciocotab-cpu",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/ciocotab-cpu/simple-inventory-enhanched-card/issues"
+    "url": "https://github.com/ciocotab-cpu/simple-inventory-enhanced-card/issues"
   },
-  "homepage": "https://github.com/ciocotab-cpu/simple-inventory-enhanched-card#readme",
+  "homepage": "https://github.com/ciocotab-cpu/simple-inventory-enhanced-card#readme",
   "devDependencies": {
     "@rollup/plugin-json": "^6.1.0",
     "@rollup/plugin-node-resolve": "^15.3.1",
