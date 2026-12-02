@@ -2,10 +2,10 @@ name: HACS Validation
 
 on:
   push:
-    branches: [ main ]
+    branches: [ master ]
     tags: [ '*' ]
   pull_request:
-    branches: [ main ]
+    branches: [ master ]
 
 jobs:
   validate:
@@ -14,14 +14,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 1. Azione Ufficiale HACS (Controlla la struttura generale e hacs.json)
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build card
+        run: npm run build
+
       - name: HACS Action
         uses: "hacs/action@main"
         with:
           category: "plugin"
 
-      # 2. Controllo specifico del file compilato in dist/
       - name: Check output file in dist
-        run: |
-          test -d dist || (echo "ERRORE: La cartella 'dist' non esiste" && exit 1)
-          test -f dist/simple-inventory-enhanced-card.js || (echo "ERRORE: Il file 'dist/simple-inventory-enhanced-card.js' non esiste" && exit 1)
+        run: test -f dist/simple-inventory-enhanced-card.js

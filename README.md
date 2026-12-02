@@ -1,6 +1,6 @@
 # 📦 Simple Inventory Enhanced Card
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange?style=for-the-badge&logo=homeassistant)](https://gitlab.com)
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange?style=for-the-badge&logo=homeassistant)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ciocotab-cpu&repository=simple-inventory-enhanced-card&category=plugin)
 [![license_badge](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=mit)](https://opensource.org/licenses/MIT)
 <a href="https://www.buymeacoffee.com/ciocotab" target="_blank" rel="noreferrer noopener"><img src="https://img.shields.io/badge/Donate-Buy%20me%20a%20beer-yellow?style=for-the-badge&amp;logo=buy-me-a-coffee" alt="Buy me a beer"></a>
 <a href="https://www.paypal.com/myaccount/transfer/homepage/external/profile?flowContextData=mzq-R_8FOQdhsKxFCaHMvh-FQbxugbOz1hlsuniz4OpES20TJ-qm2KlvfzTtLn7OQfuXHWOHvAisKPGzJc4bSZwsv5zF2yM2hA9E8a4fC0PeSh4pVdRoVf3Ndkp1jjjSCdEt4--eyvw0sV4PbhRdSnLjtQifYLg-uNB7UBTBFnmbDPwTW154Uj5eQ_f3kLiGq1c6qh4u_pG2UmujY2c4lzw_-4ngkXLYkWMTmGf-4fi15oAwPJOdSjVrECUh8b3tX4P9Z_RI6FKVBGiBp9v7t2c9SQin4QOc6hICRaPmSl4h4X4bFphK9Heyz4O0Zs_gGiMZgL9UECNXTwYonPI4LDzKTvpVEXPHFXck7j9pta8cTtRI9bnTjTEL37G9jsZHtrM0M_NHq2lX8IhK1y_lxVnuYeFVlBwDvI6_uSzSV80kfNyscsRP6VKq-l8" target="_blank" rel="noreferrer noopener"><img src="https://img.shields.io/badge/Donate-PayPal-blue?logo=paypal&amp;style=for-the-badge" alt="PayPal"></a>
@@ -32,11 +32,12 @@ An advanced, modular, and multilingual custom card for **Home Assistant**, desig
 1. [✨ Key Features](#-key-features)
 2. [⚙️ Visual Editor & Dashboard Customization](#️-visual-editor--dashboard-customization)
 3. [📥 Installation Guide](#-installation-guide)
-4. [⚙️ Lovelace Configuration (YAML Example)](#️-lovelace-configuration-yaml-example)
-5. [🛠️ Technologies Used](#️-technologies-used)
-6. [🔐 Security Requirements & Camera Settings](#-security-requirements--camera-settings)
-7. [🚀 Future Developments & Roadmap](#-future-developments--roadmap)
-8. [📄 License](#-license)
+4. [🏪 Official HACS store listing](#official-hacs-store-listing)
+5. [⚙️ Lovelace Configuration (YAML Example)](#️-lovelace-configuration-yaml-example)
+6. [🛠️ Technologies Used](#️-technologies-used)
+7. [🔐 Security Requirements & Camera Settings](#-security-requirements--camera-settings)
+8. [🚀 Future Developments & Roadmap](#-future-developments--roadmap)
+9. [📄 License](#-license)
 
 ---
 
@@ -64,6 +65,10 @@ An advanced, modular, and multilingual custom card for **Home Assistant**, desig
 6. The card will appear in the HACS list under "New Repositories".
 7. Click the card and press **Download** in the bottom right corner, selecting the latest available version.
 8. Once downloaded, click **Reload** if prompted to refresh the browser cache.
+
+### Official HACS store listing
+
+Until the repository is accepted into HACS's default catalog, install it using the custom-repository steps above. To request inclusion, the repository must meet HACS's requirements and pass the HACS validation action. After the action passes, publish a new GitHub release. The owner can then submit an alphabetically sorted entry to the `plugin` list in [`hacs/default`](https://github.com/hacs/default), following its pull request template. Submit the pull request from a personal fork so it remains editable. The card becomes searchable in the default catalog after that PR is merged and HACS scans the catalog.
 
 ### 2. Manual Installation (without HACS)
 1. Copy dist/simple-inventory-enhanced-card.js to your www/community/simple-inventory-enhanced-card directory
@@ -123,7 +128,7 @@ Ensure the official Home Assistant app (or Google Chrome on mobile) has hardware
 
 Future releases will focus on performance optimization, interactive shortcuts, and layout improvements:
 
-* 📦 **Official HACS Release:** Register the card in the default HACS store directory for automatic installation without requiring custom repository URLs.
+* 📦 **HACS default catalog:** Submit the repository to `hacs/default` after the release and validation checks pass.
 * 📐 **Summary Icon Filtering:** Clicking a summary icon will instantly filter the list by that status.
 
 ---
@@ -182,7 +187,7 @@ show_sort_alert_qty: true
 
 # 📦 Simple Inventory Enhanced Card
 
-Un'interfaccia grafica avanzata, modulare e multilingua per **Home Assistant**, progettata per estendere ed elevare l'esperienza d'uso dell'integrazione personalizzata [**Simple Inventory**](https://github.com/blaineventurine/simple_inventory). Questa card trasforma la gestione della dispensa in un sistema professionale di tracciamento scorte, scadenze e automazione delle liste della spesa.
+Un'interfaccia grafica avanzata, modulare e multilingua per **Home Assistant**, progettata per estendere ed elevare l'esperienza d'uso dell'integrazione personalizzata [**Simple Inventory Enhanced**](https://github.com/ciocotab-cpu/simple_inventory_enhanced). Questa card trasforma la gestione della dispensa in un sistema professionale di tracciamento scorte, scadenze e automazione delle liste della spesa.
 
 ---
 
@@ -190,11 +195,12 @@ Un'interfaccia grafica avanzata, modulare e multilingua per **Home Assistant**, 
 1. [✨ Funzionalità Principali](#-funzionalità-principali)
 2. [⚙️ Editor Visuale e Personalizzazione della Plancia](#️-editor-visuale-e-personalizzazione-della-plancia)
 3. [📥 Guida all'Installazione](#-guida-allinstallazione-tramite-hacs)
-4. [⚙️ Configurazione Lovelace (YAML di esempio)](#️-configurazione-lovelace-yaml-di-esempio)
-5. [🛠️ Tecnologie Utilizzate](#️-tecnologie-utilizzate)
-6. [🔐 Requisiti di Sicurezza e Impostazioni della Fotocamera](#-requisiti-di-sicurezza-e-impostazioni-della-fotocamera)
-7. [🚀 Sviluppi e Implementazioni Future (Roadmap)](#-sviluppi-e-implementazioni-future-roadmap)
-8. [📄 Licenza](#-licenza)
+4. [🏪 Pubblicazione nel catalogo predefinito HACS](#-pubblicazione-nel-catalogo-predefinito-hacs)
+5. [⚙️ Configurazione Lovelace (YAML di esempio)](#️-configurazione-lovelace-yaml-di-esempio)
+6. [🛠️ Tecnologie Utilizzate](#-tecnologie-utilizzate)
+7. [🔐 Requisiti di Sicurezza e Impostazioni della Fotocamera](#-requisiti-di-sicurezza-e-impostazioni-della-fotocamera)
+8. [🚀 Sviluppi e Implementazioni Future (Roadmap)](#-sviluppi-e-implementazioni-future-roadmap)
+9. [📄 Licenza](#-licenza)
 
 ---
 
@@ -210,7 +216,7 @@ Un'interfaccia grafica avanzata, modulare e multilingua per **Home Assistant**, 
 
 ---
 
-## 📥 Guida all'Installazione tramite HACS (ancora non possibile)
+## 📥 Guida all'Installazione tramite HACS
 
 Grazie alla predisposizione del repository, l'installazione e la gestione degli aggiornamenti futuri avvengono in modo completamente automatico tramite **HACS (Home Assistant Community Store)**.
 
@@ -279,11 +285,21 @@ Assicurati che l'applicazione ufficiale di Home Assistant (o Google Chrome su mo
 
 ---
 
+## 🏪 Pubblicazione nel catalogo predefinito HACS
+
+Finché il repository non viene accettato nel catalogo predefinito di HACS, va aggiunto come repository personalizzato usando la procedura qui sopra. Per richiedere l'inclusione:
+
+1. Verifica che il repository GitHub sia pubblico e abbia descrizione, topic, issue abilitate, licenza riconosciuta e README con immagini.
+2. Esegui i controlli locali e attendi che l'azione **HACS Validation** passi su GitHub.
+3. Dopo il superamento dell'azione, pubblica una nuova release GitHub completa (non solo un tag), includendo `hacs.json` e il file compilato `dist/simple-inventory-enhanced-card.js`.
+4. Crea un fork personale (non da un account organizzazione) di [`hacs/default`](https://github.com/hacs/default), crea un branch da `master` e aggiungi il repository in ordine alfabetico alla lista `plugin`.
+5. Invia la pull request usando il template del repository HACS. Dopo l'approvazione e la fusione, HACS inserirà il repository nel catalogo alla successiva scansione.
+
 ## 🚀 Sviluppi e Implementazioni Future (Roadmap)
 
 Le prossime versioni della card si concentreranno sull'ottimizzazione delle performance, su nuove scorciatoie interattive e su una migliore disposizione degli elementi:
 
-* 📦 **Pubblicazione ufficiale su HACS:** Registrare la card come archivio ufficiale nel catalogo pubblico di HACS per consentire l'installazione automatica senza inserire l'URL.
+* 📦 **Catalogo HACS:** L'inclusione nel catalogo predefinito richiede il completamento della procedura descritta sopra.
 * 📐 **Puntamento Icone di Riepilogo:** Al click su un'icona di riepilogo, viene visualizzata la lista corrispondente.
 
 ---
