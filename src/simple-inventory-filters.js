@@ -1,4 +1,5 @@
 import { getTranslation } from './simple-inventory-lang.js';
+import { getItemBarcodes } from './simple-inventory-barcode-utils.js';
 
 export function filterAndSortItems(cardInstance) {
   const lang = getTranslation(cardInstance._hass);
@@ -6,8 +7,7 @@ export function filterAndSortItems(cardInstance) {
   
   if (cardInstance.searchQuery) { 
     items = items.filter(i => {
-      const itemBarcode = i.barcode || i.barcode_id || i.barcode || "";
-      const barcodeStr = typeof itemBarcode === "object" ? JSON.stringify(itemBarcode) : String(itemBarcode);
+      const barcodeStr = getItemBarcodes(i).join(" ");
       return (i.name && i.name.toLowerCase().includes(cardInstance.searchQuery)) ||
              (barcodeStr && barcodeStr.toLowerCase().includes(cardInstance.searchQuery));
     }); 
