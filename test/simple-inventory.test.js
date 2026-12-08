@@ -72,7 +72,8 @@ test('cerca per nome e barcode, inclusi barcode_id e barcode strutturati', () =>
   const items = [
     { name: 'Caffè', barcode: 'ABC-123' },
     { name: 'Farina', barcode_id: { code: 'XYZ-456' } },
-    { name: 'Riso', barcode: 'NO-MATCH' }
+    { name: 'Riso', barcode: 'NO-MATCH' },
+    { name: 'Pasta', barcodes: ['012345', '67890'] }
   ];
 
   assert.deepEqual(
@@ -82,6 +83,10 @@ test('cerca per nome e barcode, inclusi barcode_id e barcode strutturati', () =>
   assert.deepEqual(
     filterAndSortItems(makeCard(items, { searchQuery: 'xyz-456' })).map(item => item.name),
     ['Farina']
+  );
+  assert.deepEqual(
+    filterAndSortItems(makeCard(items, { searchQuery: '67890' })).map(item => item.name),
+    ['Pasta']
   );
 });
 
@@ -309,4 +314,14 @@ test('precompila il form di modifica e seleziona categoria e To-Do', () => {
   assert.match(html, /id="edit_auto_add_checkbox" checked/);
   assert.match(html, /value="todo\.shopping" selected/);
   assert.match(html, /value="description" selected/);
+});
+
+test('precompila tutti i barcode restituiti dal backend', () => {
+  const html = getEditPopupHtml({
+    id: 'item-1',
+    name: 'Riso',
+    barcodes: ['123456', '789012']
+  }, templateLang);
+
+  assert.match(html, /id="edit_barcode" value="123456, 789012"/);
 });

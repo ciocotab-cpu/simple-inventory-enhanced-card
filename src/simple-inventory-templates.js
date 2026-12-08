@@ -1,6 +1,8 @@
+import { getItemBarcodes } from './simple-inventory-barcode-utils.js';
+
 // Funzione interna comune per generare il form HTML
 function renderItemFormHtml({ isEdit, title, lang, item = {}, categoriesList = [], todoLists = [] }) {
-  const currentBarcode = item.barcode || item.barcode_id || "";
+  const currentBarcode = getItemBarcodes(item).join(", ");
   
   // Prefissi e valori in base alla modalità (Edit o Add)
   const p = isEdit ? "edit" : "new";

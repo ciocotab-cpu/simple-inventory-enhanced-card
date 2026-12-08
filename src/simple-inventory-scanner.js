@@ -1,5 +1,6 @@
 //import { getAddPopupHtml } from './simple-inventory-templates.js';
 import { getTranslation } from './simple-inventory-lang.js';
+import { getItemBarcodes } from './simple-inventory-barcode-utils.js';
 
 // Funzione helper per caricare lo script evitando i blocchi di DOM
 function loadHtml5QrcodeScript() {
@@ -266,10 +267,7 @@ export async function startCameraScanner(cardInstance, lang, onScanCallback) {
       }
 
       const items = cardInstance.inventoryItems || [];
-      const existingProduct = items.find(i => {
-        const b = i.barcode || i.barcode_id || "";
-        return String(b).trim() === barcodeText;
-      });
+      const existingProduct = items.find(i => getItemBarcodes(i).includes(barcodeText));
 
       if (existingProduct) {
         cardInstance._editingItemId = existingProduct.id;

@@ -4,6 +4,7 @@ import { getTranslation } from './simple-inventory-lang.js';
 import { startCameraScanner } from './simple-inventory-scanner.js'; 
 import { filterAndSortItems } from './simple-inventory-filters.js';
 import { renderSingleItemCard } from './simple-inventory-cards.js';
+import { getItemBarcodes } from './simple-inventory-barcode-utils.js';
 
 
 function normalizeCategorySearchText(text) {
@@ -347,10 +348,7 @@ export function renderCardContent(cardInstance) {
           const rawCode = searchBar.value.trim();
           log("[simple-inventory-renderer] Tasto Invio premuto nella barra di ricerca. Codice inserito:", rawCode);
           if (!rawCode || !cardInstance.inventoryItems) return;
-          const exactMatch = cardInstance.inventoryItems.find(i => {
-            const b = i.barcode || i.barcode_id || "";
-            return b.trim() === rawCode;
-          });
+          const exactMatch = cardInstance.inventoryItems.find(i => getItemBarcodes(i).includes(rawCode));
           if (exactMatch) {
             log("[simple-inventory-renderer] Trovato corrispondenza esatta per barcode nella ricerca:", exactMatch.name);
             e.preventDefault();
