@@ -1,24 +1,7 @@
 //import { getAddPopupHtml } from './simple-inventory-templates.js';
 import { getTranslation } from './simple-inventory-lang.js';
 import { getItemBarcodes } from './simple-inventory-barcode-utils.js';
-
-// Funzione helper per caricare lo script evitando i blocchi di DOM
-function loadHtml5QrcodeScript() {
-  return new Promise((resolve, reject) => {
-    if (typeof Html5Qrcode !== "undefined") {
-      resolve();
-      return;
-    }
-    const script = document.createElement("script");
-    script.src = "https://unpkg.com/html5-qrcode";
-    script.type = "text/javascript";
-    
-    script.onload = () => resolve();
-    script.onerror = (err) => reject(err);
-    
-    document.head.appendChild(script);
-  });
-}
+import 'html5-qrcode/html5-qrcode.min.js';
 
 /**
  * Pulisce il nome rimuovendo grammature/volumi e formatta la confezione.
@@ -181,14 +164,6 @@ async function fetchProductData(barcodeText, primaryLangCode, countryCode = "it"
 }
 
 export async function startCameraScanner(cardInstance, lang, onScanCallback) {
-  try {
-    await loadHtml5QrcodeScript();
-  } catch (e) {
-    console.error("Errore nel caricamento del file locale:", e);
-    alert("Impossibile caricare lo script dello scanner.");
-    return;
-  }
-
   const hassObj = (cardInstance && (cardInstance._hass || cardInstance.hass)) || {};
   const configObj = (cardInstance && (cardInstance._config || cardInstance.config)) || {};
   const countryCode = configObj.barcode_provider || "it";
@@ -227,7 +202,7 @@ export async function startCameraScanner(cardInstance, lang, onScanCallback) {
   `;
   document.body.appendChild(overlay);
 
-  const html5Qrcode = new Html5Qrcode("camera-preview-region");
+  const html5Qrcode = new window.__Html5QrcodeLibrary__.Html5Qrcode("camera-preview-region");
 
   const closeScanner = () => { 
     html5Qrcode.stop().catch(() => {}).then(() => { 
