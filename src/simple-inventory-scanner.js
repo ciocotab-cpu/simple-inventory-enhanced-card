@@ -2,7 +2,6 @@
 import { getTranslation } from './simple-inventory-lang.js';
 import { getItemBarcodes } from './simple-inventory-barcode-utils.js';
 //import 'html5-qrcode/html5-qrcode.min.js';
-import { getItemBarcodes } from './simple_inventory_enhanced/html5-qrcode.min.js';
 /**
  * Pulisce il nome rimuovendo grammature/volumi e formatta la confezione.
  */
