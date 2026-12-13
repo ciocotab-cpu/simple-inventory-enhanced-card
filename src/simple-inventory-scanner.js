@@ -1,11 +1,37 @@
 //import { getAddPopupHtml } from './simple-inventory-templates.js';
 import { getTranslation } from './simple-inventory-lang.js';
 import { getItemBarcodes } from './simple-inventory-barcode-utils.js';
-import 'html5-qrcode/html5-qrcode.min.js';
-
+//import 'html5-qrcode/html5-qrcode.min.js';
+import { getItemBarcodes } from './simple_inventory_enhanced/html5-qrcode.min.js';
 /**
  * Pulisce il nome rimuovendo grammature/volumi e formatta la confezione.
  */
+
+let html5QrcodeLibraryPromise;
+
+function loadHtml5QrcodeLibrary() {
+  const library = window.__Html5QrcodeLibrary__;
+  if (library?.Html5Qrcode) return Promise.resolve(library);
+  if (html5QrcodeLibraryPromise) return html5QrcodeLibraryPromise;
+
+  html5QrcodeLibraryPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "/simple_inventory_enhanced/html5-qrcode.min.js";
+    script.onload = () => {
+      const loadedLibrary = window.__Html5QrcodeLibrary__;
+      if (loadedLibrary?.Html5Qrcode) resolve(loadedLibrary);
+      else reject(new Error("html5-qrcode loaded without exposing its API"));
+    };
+    script.onerror = () => reject(new Error("Failed to load local html5-qrcode"));
+    document.head.appendChild(script);
+  }).catch((error) => {
+    html5QrcodeLibraryPromise = undefined;
+    throw error;
+  });
+
+  return html5QrcodeLibraryPromise;
+}
+
 function parseProductNameAndUnit(rawName, rawQuantity) {
   let cleanName = rawName || "";
   let extractedUnit = "";
@@ -164,6 +190,16 @@ async function fetchProductData(barcodeText, primaryLangCode, countryCode = "it"
 }
 
 export async function startCameraScanner(cardInstance, lang, onScanCallback) {
+  let html5QrcodeLibrary;
+  try {
+    html5QrcodeLibrary = await loadHtml5QrcodeLibrary();
+  } catch (error) {
+    console.error("Errore nel caricamento dello scanner locale:", error);
+    alert("Impossibile caricare lo script dello scanner.");
+    return;
+  }
+
+//export async function startCameraScanner(cardInstance, lang, onScanCallback) {
   const hassObj = (cardInstance && (cardInstance._hass || cardInstance.hass)) || {};
   const configObj = (cardInstance && (cardInstance._config || cardInstance.config)) || {};
   const countryCode = configObj.barcode_provider || "it";
@@ -202,7 +238,8 @@ export async function startCameraScanner(cardInstance, lang, onScanCallback) {
   `;
   document.body.appendChild(overlay);
 
-  const html5Qrcode = new window.__Html5QrcodeLibrary__.Html5Qrcode("camera-preview-region");
+  const html5Qrcode = new html5QrcodeLibrary.Html5Qrcode("camera-preview-region");
+  //const html5Qrcode = new window.__Html5QrcodeLibrary__.Html5Qrcode("camera-preview-region");
 
   const closeScanner = () => { 
     html5Qrcode.stop().catch(() => {}).then(() => { 
