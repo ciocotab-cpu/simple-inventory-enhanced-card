@@ -2,22 +2,38 @@
 import { getTranslation } from './simple-inventory-lang.js';
 import { getItemBarcodes } from './simple-inventory-barcode-utils.js';
 
-// Funzione helper per caricare lo script evitando i blocchi di DOM
+let html5QrcodeScriptPromise;
+
 function loadHtml5QrcodeScript() {
-  return new Promise((resolve, reject) => {
-    if (typeof Html5Qrcode !== "undefined") {
-      resolve();
-      return;
-    }
+  const library = window.__Html5QrcodeLibrary__;
+  if (library?.Html5Qrcode) {
+    return Promise.resolve(library);
+  }
+  if (html5QrcodeScriptPromise) {
+    return html5QrcodeScriptPromise;
+  }
+
+  html5QrcodeScriptPromise = new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = "https://unpkg.com/html5-qrcode";
-    script.type = "text/javascript";
-    
-    script.onload = () => resolve();
-    script.onerror = (err) => reject(err);
-    
+    script.src = "/simple_inventory_enhanced/html5-qrcode.min.js";
+    script.onload = () => {
+      const loadedLibrary = window.__Html5QrcodeLibrary__;
+      if (loadedLibrary?.Html5Qrcode) {
+        resolve(loadedLibrary);
+      } else {
+        reject(new Error("html5-qrcode loaded without exposing its API"));
+      }
+    };
+    script.onerror = () => {
+      reject(new Error("Failed to load the local html5-qrcode bundle"));
+    };
     document.head.appendChild(script);
+  }).catch((error) => {
+    html5QrcodeScriptPromise = undefined;
+    throw error;
   });
+
+  return html5QrcodeScriptPromise;
 }
 
 /**
@@ -181,10 +197,11 @@ async function fetchProductData(barcodeText, primaryLangCode, countryCode = "it"
 }
 
 export async function startCameraScanner(cardInstance, lang, onScanCallback) {
+  let html5QrcodeLibrary;
   try {
-    await loadHtml5QrcodeScript();
-  } catch (e) {
-    console.error("Errore nel caricamento del file locale:", e);
+    html5QrcodeLibrary = await loadHtml5QrcodeScript();
+  } catch (error) {
+    console.error("Errore nel caricamento dello scanner locale:", error);
     alert("Impossibile caricare lo script dello scanner.");
     return;
   }
@@ -227,7 +244,7 @@ export async function startCameraScanner(cardInstance, lang, onScanCallback) {
   `;
   document.body.appendChild(overlay);
 
-  const html5Qrcode = new Html5Qrcode("camera-preview-region");
+  const html5Qrcode = new html5QrcodeLibrary.Html5Qrcode("camera-preview-region");
 
   const closeScanner = () => { 
     html5Qrcode.stop().catch(() => {}).then(() => { 

@@ -31,6 +31,10 @@ export default {
         { 
           src: 'dist/simple-inventory-enhanced-card.js', 
           dest: '../config/www/community/simple-inventory-enhanced-card' // Modifica con il percorso reale
+        },
+        {
+          src: 'node_modules/html5-qrcode/html5-qrcode.min.js',
+          dest: 'dist'
         }
       ],
       hook: 'writeBundle' // Esegue la copia solo dopo che il file finale è stato creato
